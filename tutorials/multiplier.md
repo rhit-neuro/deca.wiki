@@ -20,7 +20,19 @@
     - [Run on ZedBoard](#run-on-zedboard)
 
 ## Hardware
+The only thing you'll want to do before starting the hardware section is clone the [`deca`](https://ada.csse.rose-hulman.edu/neuroprocessor-group/deca) repo:
+```bash
+# Use this if you have SSH keys setup with gitlab
+git clone git@ada.csse.rose-hulman.edu:neuroprocessor-group/deca.git
+# Otherwise, clone with the https link
+git clone https://ada.csse.rose-hulman.edu/neuroprocessor-group/deca.git
+```
+
 ### Development environment
+We use Docker to simplify setting up development environments. Follow the instructions [here](https://ada.csse.rose-hulman.edu/neuroprocessor-group/deca-docker/blob/master/README.md#setting-up-docker) to setup Docker.
+
+After installing Docker, follow the instructions in [deca-docker/rocket-chip-env](https://ada.csse.rose-hulman.edu/neuroprocessor-group/deca-docker/tree/master/rocket-chip-env#running-for-the-first-time) to setup your Docker container for hardware development. **You'll want to be sure you're using this container for the rest of the hardware subsections**
+
 ### Design accelerator
 ### Test accelerator
 ### Integrate accelerator with rocket chip
