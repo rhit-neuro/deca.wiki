@@ -8,12 +8,14 @@ Custom instructions are necessary in order to use a custom accelerator. There ar
 | RISC-V Custom Instruction Format |
 
 The image above shows the instruction format of a RISC-V custom instruction. The first seven bits (6-0) are the opcode which specifies which accelerator to use. The table below shows the mapping of instruction pneumonic to opcode for all 4 custom instructions:
+
 | Pneumonic | Opcode |
-|:---|:---|
-| `custom0` | 0b0001011 |
-| `custom1` | 0b0101011 |
-| `custom2` | 0b1011011 |
-| `custom3` | 0b1111011 |
+| :--- | :--- |
+| `custom0` | `0b0001011` |
+| `custom1` | `0b0101011` |
+| `custom2` | `0b1011011` |
+| `custom3` | `0b1111011` |
+
 The next five bits (11-7) represent the instruction's destination register `rd`. `rd` is the register where this instruction's result will be written.
 
 Bits 19-15 and 24-20 hold the register numbers for the first and second source registers respectively.
