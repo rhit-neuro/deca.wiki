@@ -272,6 +272,45 @@ class MyMultStateAcceleratorModule(outer: MultStateAccelerator, n: Int = 4)(impl
 }
 ```
 
+```bash
+cd /project/rocc/accelerators/config
+```
+
+```scala
+import myMultState._
+```
+
+```scala
+// My Multiply State Accelerator
+class MyMultStateAcceleratorConfig extends Config(
+ new WithMyMultStateAccelerator ++ new DefaultConfig)
+
+class WithMyMultStateAccelerator extends Config((site, here, up) => {
+     case RocketTilesKey => up(RocketTilesKey, site).map { r =>
+       r.copy(rocc = Seq(
+         RoCCParams(
+           opcodes = OpcodeSet.custom0,
+           generator = (p: Parameters) => {
+             val myMultiplierState = LazyModule(new myMultState.MyMultStateAccelerator()(p))
+             myMultiplierState})
+         ))
+     }
+})
+```
+
+```bash
+cd /project/rocc/sbt
+```
+
+```scala
+excludeFilter in unmanagedSources := ...
+```
+
+```scala
+|| "MyMultStateAccelerator.scala"
+```
+
+
 ### Verilator tests
 ### Build Rocket Chip
 
