@@ -7,11 +7,12 @@
     - [Verilator tests](#verilator-tests)
     - [Build Rocket Chip](#build-rocket-chip)
   - [Software](#software)
+    - [Development environment](#development-environment-1)
     - [RoCC macro](#rocc-macro)
     - [C/C++ code](#cc-code)
     - [Compile](#compile)
   - [Linux](#linux)
-    - [Development environment](#development-environment-1)
+    - [Development environment](#development-environment-2)
     - [Performance counters](#performance-counters)
     - [Build Linux](#build-linux)
   - [Putting it all together](#putting-it-all-together)
@@ -41,10 +42,69 @@ After installing Docker, follow the instructions in [deca-docker/rocket-chip-env
 
 
 ## Software
-### RoCC macro
-### C/C++ code
-### Compile
+### Development environment
+At this point you should either exit the rocket-chip-env Docker container (using the `exit` command or the `ctrl`+`D` keyboard shortcut) or open a new terminal fof software development.
 
+Create a directory somewhere for your code to go in. We recommend putting this directory outside of your `deca` directory to help prevent you from accidentally committing code that doesn't belong in `deca`. For this tutorial, we'll assume you named your code directory `mult-code`.
+
+The [rocket-chip-env](https://ada.csse.rose-hulman.edu/neuroprocessor-group/deca-docker/tree/master/rocket-chip-env) Docker image will work for the simple program we'll write in this tutorial. In general, you'll want to create a new Docker image based on our [riscv-env](https://ada.csse.rose-hulman.edu/neuroprocessor-group/deca-docker/tree/master/riscv-env) image that contains any dependencies that your code has. Our [neuro-simulation-env](https://ada.csse.rose-hulman.edu/neuroprocessor-group/deca-docker/tree/master/neuro-simulation-env) is an example of such an image that extends [riscv-env](https://ada.csse.rose-hulman.edu/neuroprocessor-group/deca-docker/tree/master/riscv-env) and has all the dependencies for our [parallel-neuro-simulation](https://ada.csse.rose-hulman.edu/neuroprocessor-group/parallel-neuro-simulation) code.
+
+Start a new `rocket-chip-env` container with access to your `mult-code` folder:
+```bash
+cd mult-code
+docker run -it -v $(pwd):/project --name mult-sw docker.csse.rose-hulman.edu/neuroprocessor-group/deca-docker/rocket-chip-env
+```
+This will give you a shell inside your Docker container. Your Docker container has the name `mult-sw`. Make sure to run all compilation commands inside this Docker container.
+
+**Note**: The `mult-code` directory on your host machine will be mapped to the `/project` directory in your `mult-sw` Docker container.
+
+**Note**: You do not have to create/edit files from your Docker container shell. Since your Docker container and host machine share the `mult-code` directory, you can edit files in the `mult-code` directory on your host machine using your favorite editor and then compile them from your Docker container.
+
+### RoCC macro
+If you just want to get right to using the RoCC macro in your code, download [`xcustom.h`](https://github.com/IBM/rocc-software/blob/baae5c25acccf3b6c16db9f0041d9c2c980b27f0/src/xcustom.h) into your `mult-code` directory:
+```bash
+wget https://raw.githubusercontent.com/IBM/rocc-software/baae5c25acccf3b6c16db9f0041d9c2c980b27f0/src/xcustom.h
+```
+Then create a `multiplier.h` file in your `mult-code` directory with the following contents:
+```C
+#include "xcustom.h"
+
+#define FUNCT_DO_MULT 0
+
+#define doMult(rocc_rd, rocc_rs1, rocc_rs2) \
+    ROCC_INSTRUCTION(0, rocc_rd, rocc_rs1, rocc_rs2, FUNCT_DO_MULT)
+```
+Remember that you can create this file with your favorite editor outside of your Docker container. See [Custom Instructions](tutorials/custom-instructions#multiplierh) for an explanation of this header file.
+### C/C++ code
+Create a `multiplier.c` file in your `mult-code` directory with the following contents:
+```C
+#include <stdio.h>
+#include <stdlib.h>
+#include "multiplier.h"
+
+int main(int argc, char** argv) {
+    int num1, num2, result;
+    if (argc != 3) {
+      printf("Usage: %s <int> <int>\n", agrv[0]);
+      return 0;
+    }
+    num1 = atoi(argv[1]);
+    num2 = atoi(argv[2]);
+
+    doMult(result, num1, num2);
+
+    printf("Result: %d\n",result);
+    return 0;
+}
+```
+See [Custom Instructions](tutorials/custom-instructions#multiplierc) for an explanation of this file. Essentially, `multiplier.c` is a normal C program that uses our `doMult` macro to interface with our custom multiplier accelerator.
+
+### Compile
+Compilation is straightforward, just make sure you're inside your `mult-sw` Docker container in the `/project` directory. Running the following will compile your code to a `multiplier` executable:
+```bash
+riscv64-unknown-elf-gcc -static -o multiplier multiplier.c
+```
+**Note**: the `-static` flag is important and is required for the most part with this system. The Linux image your code will run on most likely won't have the libraries your code needs when you start making more complicated projects. The `-static` flag will package up the libraries you need with your code, making it easier to run your application on our Linux image.
 
 ## Linux
 ### Development environment

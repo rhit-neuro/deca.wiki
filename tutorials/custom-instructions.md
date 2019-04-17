@@ -52,15 +52,20 @@ This header file defines a function-like interface that can be used in C files t
 #### multiplier.c
 ```C
 #include <stdio.h>
-#include <stdio.h>
 #include <stdlib.h>
 #include "multiplier.h"
 
 int main(int argc, char** argv) {
     int num1, num2, result;
+    if (argc != 3) {
+      printf("Usage: %s <int> <int>\n", agrv[0]);
+      return 0;
+    }
     num1 = atoi(argv[1]);
     num2 = atoi(argv[2]);
+
     doMult(result, num1, num2);
+
     printf("Result: %d\n",result);
     return 0;
 }
