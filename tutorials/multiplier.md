@@ -314,6 +314,67 @@ excludeFilter in unmanagedSources := ...
 ### Verilator tests
 For detailed explanation on how to write verilator tests and use the verilator, go [here](tutorials/Verilator).
 
+#### Write assembly tests
+First, we will go to the verilator-tests folder and create a folder, where we will create our assembly test.
+
+```bash
+cd /project/verilator-tests
+mkdir myMultState
+cd myMultState
+touch myMultStateTest_0.S
+touch Makefrag
+```
+
+Inside myMultStateTest_0.s, put the following assembly:
+
+```assembly
+#include "riscv_test.h"
+#include "riscv_test_rocc.h"
+#include "xcustom.h"
+
+#define FUNCT_DO_MULT 0
+
+#define CUSTOM_X 0
+
+
+    RVTEST_WITH_ROCC # Define TVM used by program
+
+start:
+
+    RVTEST_CODE_BEGIN
+    
+    li x12, 6
+    li x13, 7
+    ROCC_INSTRUCTION_RAW_R_R_R(CUSTOM_X,11, 12, 13, FUNCT_DO_MULT)   # call doMult macro that is defined in multiplier.h
+    li x5, 42
+    bne x11, x5, fail
+    RVTEST_PASS # success
+
+fail:
+    RVTEST_FAIL # failure
+
+    RVTEST_CODE_END # End of test code
+
+RVTEST_DATA_BEGIN
+  
+RVTEST_DATA_END
+```
+
+Inside the Makefrag, put the following:
+```Makefile
+#=======================================================================
+# Makefrag for myMultState tests
+#-----------------------------------------------------------------------
+
+myMultState_sc_tests = \
+	myMultStateTest_0 \
+
+mult_p_tests = $(addprefix mult-p-, $(mult_sc_tests))
+mult_v_tests = $(addprefix mult-v-, $(mult_sc_tests))
+
+spike_tests += $(mult_p_tests) $(mult_v_tests)
+```
+
 ### Build Rocket Chip
 
 For a general explanation on how to build the rocket chip, go [here](https://ada.csse.rose-hulman.edu/neuroprocessor-group/deca#building-a-rocket-chip). For the specific example, enter the following 3 lines on the command line. 
