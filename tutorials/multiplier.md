@@ -32,7 +32,13 @@ git clone https://ada.csse.rose-hulman.edu/neuroprocessor-group/deca.git
 ### Development environment
 We use Docker to simplify setting up development environments. Follow the instructions [here](https://ada.csse.rose-hulman.edu/neuroprocessor-group/deca-docker/blob/master/README.md#setting-up-docker) to setup Docker.
 
-After installing Docker, follow the instructions in [deca-docker/rocket-chip-env](https://ada.csse.rose-hulman.edu/neuroprocessor-group/deca-docker/tree/master/rocket-chip-env#running-for-the-first-time) to setup your Docker container for hardware development. **You'll want to be sure you're using this container for the rest of the hardware subsections**
+After installing Docker, follow the instructions in [deca-docker/rocket-chip-env](https://ada.csse.rose-hulman.edu/neuroprocessor-group/deca-docker/tree/master/rocket-chip-env#running-for-the-first-time) to setup your Docker container for hardware development. These instructions will startup a Docker container with the name `rcenv`. **You'll want to be sure you're using this container for the rest of the hardware subsections**
+
+Inside your Docker container, run:
+```bash
+git submodule update --init --recursive
+```
+This will download all submodules required for development.
 
 ### Design accelerator
 ### Test accelerator
@@ -43,7 +49,7 @@ After installing Docker, follow the instructions in [deca-docker/rocket-chip-env
 
 ## Software
 ### Development environment
-At this point you should either exit the rocket-chip-env Docker container (using the `exit` command or the `ctrl`+`D` keyboard shortcut) or open a new terminal fof software development.
+At this point you should either exit the rcenv Docker container (using the `exit` command or the `ctrl`+`D` keyboard shortcut) or open a new terminal fof software development.
 
 Create a directory somewhere for your code to go in. We recommend putting this directory outside of your `deca` directory to help prevent you from accidentally committing code that doesn't belong in `deca`. For this tutorial, we'll assume you named your code directory `mult-code`.
 
@@ -108,11 +114,29 @@ riscv64-unknown-elf-gcc -static -o multiplier multiplier.c
 
 ## Linux
 ### Development environment
-### Performance counters
-### Build Linux
+Follow the instructions in [deca-docker/firesim-software-env](https://ada.csse.rose-hulman.edu/neuroprocessor-group/deca-docker/tree/master/firesim-software-env#running-for-the-first-time) to setup your development environment. These instructions will create a Docker container named `fsenv`. When the instructions mention `<firesim-software repo location>`, they are referring to the `firesim-software` directory in `deca`.
 
+### Performance counters
+For a detailed explanation of performance counters, see [Performance Counters](tutorials/statistics). Performance counters are special registers for counting specific processor events (e.g. floating point operations, cache misses, etc.). These counters can be recorded while a program runs to measure its performance. We have a program for reading and recording these counters, [statistics-gathering](https://ada.csse.rose-hulman.edu/neuroprocessor-group/statistics-gathering). RISC-V lets you specify which events should be counted by performance counters. This configuration must be done in the bootloader which requires us to modify the bootloader and recompile it with Linux.
+
+We created a patch that sets up the performance counters to count events that we deemed important. You can see which counters count what [here](https://ada.csse.rose-hulman.edu/neuroprocessor-group/statistics-gathering/blob/master/default_hpm_values.txt). Run the following to setup your performance counters:
+```bash
+git submodule update --init
+cd riscv-pk
+git apply ../../patches/riscv-pk/bbl-perf-counters.patch
+cd ..
+```
+### Build Linux
+Now you're ready to build RISC-V Linux. Make sure you're in the `fsenv` Docker container in the `/project` directory before running the following:
+```bash
+./sw-manager -c br-disk.json build
+```
+This will compile Linux with your modified bootloader. This will create two files in the `images` directory.
+- `br-disk-bin` - This binary is the bootloader bundled with your RISC-V Linux kernel as its payload
+- `br-disk.img` - This is your ext2 root filesystem for Linux
 
 ## Putting it all together
+The section can be completed on your host machine outside of any Docker containers.
 ### Add files to Linux rootfs
 ### Copy files to SD card
 ### Run on ZedBoard
