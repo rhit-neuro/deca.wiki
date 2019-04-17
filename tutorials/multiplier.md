@@ -169,15 +169,119 @@ sbt:chisel-lut> test:runMain myMultState.Launcher MyMultState
 ```
 
 ### Integrate accelerator with rocket chip
+Now, we need to [integrate the accelerator with the rocket chip](https://ada.csse.rose-hulman.edu/neuroprocessor-group/deca/tree/master/rocc/accelerators). First, you need to go to the /project/rocc/accelerators/myMultState directory.
+
+```bash
+cd /project/rocc/accelerators/myMultState
+```
+
+Now we need to create our interface scala file that helps connect our accelerator to the Rocket Chip.
+
+```bash
+touch MyMultStateAccelerator.scala
+```
+
+Now you need to put the following code inside MyMultStateAccelerator.scala.
+
+```scala
+package myMultState
+
+import Chisel._
+import freechips.rocketchip.tile._
+import freechips.rocketchip.config._
+
+class  MyMultStateAccelerator(implicit p: Parameters) extends LazyRoCC {
+ override lazy val module = new MultStateAcceleratorModule(this)
+}
+
+class MyMultStateAcceleratorModule(outer: MultStateAccelerator, n: Int = 4)(implicit p: Parameters) extends LazyRoCCModule(outer)
+ with HasCoreParameters {
+
+ val funct = io.cmd.bits.inst.funct
+ val doMult = funct === UInt(0)
+
+ //val output = RegInit(6.U(64.W))//Wire(UInt(6,64))
+
+ val one = RegInit(7.U(64.W))
+ val two = RegInit(8.U(64.W))
+ val result = RegInit(9.U(64.W))
+
+ val multState = Module(new MyMultState())
+
+ val s_idle :: s_req_mult :: s_resp_mult :: s_wait :: s_resp :: Nil = Enum(5)
+ val state = RegInit(s_idle)
+ // datapath
+
+ multState.io.req.valid := (state === s_req_mult)
+ multState.io.resp.ready := (state === s_resp_mult)
+
+ val req_rd = Reg(io.resp.bits.rd)
+
+ when (io.cmd.fire()) {
+     //req_rd := io.cmd.bits.inst.rd
+     state := s_req_mult
+     one := io.cmd.bits.rs1
+     two := io.cmd.bits.rs2
+     mult.io.req.bits.one := io.cmd.bits.rs1
+     multState.io.req.bits.two := io.cmd.bits.rs2
+     req_rd := io.cmd.bits.inst.rd
+ }
+
+ printf("one: %d two: %d result: %d\n",one,two,result);
+
+ when(multState.io.req.fire()) {
+   state := s_resp_mult
+   mult.io.req.bits.one := one
+   multState.io.req.bits.two := two
+   result := one * two
+ }
+
+ when(multState.io.resp.fire()) {
+   state := s_wait
+ }
+
+ when(state === s_wait) {
+   state := s_resp
+ }
+
+ when (io.resp.fire()) {
+   state := s_idle
+ }
+ // control
+
+ printf("cmd: ready %d   valid %d -- resp:  ready %d  valid %d -- %d * %d = %d\n",
+     io.cmd.ready, io.cmd.valid, io.resp.ready, io.resp.valid, io.cmd.bits.rs1, io.cmd.bits.rs2, io.resp.bits.data)
+
+ io.cmd.ready := (state === s_idle)
+   // command resolved if no stalls AND not issuing a load that will need a request
+
+ // PROC RESPONSE INTERFACE
+ io.resp.valid := (state === s_resp)
+   // valid response if valid command, need a response, and no stalls
+ io.resp.bits.rd := req_rd
+   // Must respond with the appropriate tag or undefined behavior
+ io.resp.bits.data := multState.io.resp.bits.out
+   // Semantics is to always send out prior accumulator register value
+
+ io.busy := (state =/= s_idle)
+   // Be busy when have pending memory requests or committed possibility of pending requests
+ io.interrupt := false.B
+   // Set this true to trigger an interrupt on the processor (please refer to supervisor documentation)
+ io.mem.req.valid := false.B
+
+}
+```
+
 ### Verilator tests
 ### Build Rocket Chip
+
+For a general explanation on how to build the rocket chip, go [here](https://ada.csse.rose-hulman.edu/neuroprocessor-group/deca#building-a-rocket-chip). For the specific example, enter the following 3 lines on the command line. 
 
 ```bash
 make rocket CONFIG=ZynqFPGAMyMultStateConfig ROCKETCHIP_ADDONS=accelerators
 make project CONFIG=ZynqFPGAMyMultStateConfig ROCKETCHIP_ADDONS=accelerators
 make CONFIG=ZynqFPGAMyMultStateConfig ROCKETCHIP_ADDONS=accelerators
 ```
-[link](https://ada.csse.rose-hulman.edu/neuroprocessor-group/deca#building-a-rocket-chip)
 ## Software
 ### Development environment
 At this point you should either exit the rcenv Docker container (using the `exit` command or the `ctrl`+`D` keyboard shortcut) or open a new terminal fof software development.
