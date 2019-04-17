@@ -1,7 +1,45 @@
 # Verilator
 The verilator is a cycle-accurate verilog simulator that is include in the [rocket-chip] directory that is used in the [fpga-zynq] repository inside our [deca] repository. These verilator simulations are compiled and ran inside the emulator folder. The verilator can be used to test the custom accelerator that is created by showing a cycle by cycle output of what happens when running specific tests written in either c or assembly.
 
+## Development Environment
+We used docker to simplify setting up development environments. Make sure you are using your container for the docker image, [deca-docker/rocket-chip-env](https://ada.csse.rose-hulman.edu/neuroprocessor-group/deca-docker/tree/master/rocket-chip-env#running-for-the-first-time). Look inside this repository for instructions on how to run your docker container for the deca repository.
+
 ## Writing Assembly Tests
+The first step to using the verilator is to write custom assembly tests. This is done inside the verilator-tests folder in the deca repository.
+
+```bash
+cd /project/verilator-tests
+```
+Make a directory that will contain the assembly tests you will create.
+
+```bash
+mkdir myAccelerator
+cd myAccelerator
+```
+
+Create an assembly file
+
+Create a Makefrag file.
+
+```bash
+touch Makefrag
+```
+
+Inside the Makefrag, put:
+
+```Makefile
+#=======================================================================
+# Makefrag for mult tests
+#-----------------------------------------------------------------------
+
+mult_sc_tests = \
+	doMult \
+
+mult_p_tests = $(addprefix mult-p-, $(mult_sc_tests))
+mult_v_tests = $(addprefix mult-v-, $(mult_sc_tests))
+
+spike_tests += $(mult_p_tests) $(mult_v_tests)
+```
 
 ## Compiling and Building Assembly Tests
 
