@@ -38,7 +38,7 @@ Inside your Docker container, run:
 ```bash
 git submodule update --init --recursive
 ```
-This will download all submodules required for development.
+This will download all submodules required for development. **You need to do this inside the docker container**.
 
 ### Design accelerator
 Now, you want to go to the /project/rocc/accelerators directory so you create your accelerator.
