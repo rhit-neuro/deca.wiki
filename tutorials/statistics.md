@@ -1,5 +1,5 @@
 
-**Easy Mode**
+## Easy Mode
 
 In order to get the statistic collection functional, you need to make a change to riscv pk. Look at "Changing the HPMs" for the process.
 
@@ -7,7 +7,7 @@ After making those changes, the processor collection should be fully functional 
 
 https://ada.csse.rose-hulman.edu/neuroprocessor-group/statistics-gathering has the necessary code for collecting statistics, and the instructions to follow in order to get them up and running.
 
-**More in-depth**
+## More in-depth
 
 The statistics collection is a program that is run in parallel with the benchmark that is collecting info on (the '&' in ./hpm_counters & represents running the counters in the background). It periodically takes readings of the Hardware Performance Monitors (HPMs) that exist in rocket chip, and saves their periodic readings as a .csv file. These counters keep track of many different processor elements (which can be found in /default_hpm_values.txt). These counters are then killed when the benchmark is done running
 
@@ -19,10 +19,10 @@ Then, in handle_stats, the program will read the register of all the performance
 
 In READ_CTR the performance counter is read and the difference between it and the initial number are stored in the .csv file. The initial value should be 0 and the subsequent values greater than 0. The first three columns should represent your "x axis" data (cycles passed, instructions retired, or time passed). The values of the remaining columns are in default_hpm_values.txt.
 
-**Changing the HPMs**
+## Changing the HPMs
 
 
-https://static.dev.sifive.com/U54-MC-RVCoreIP.pdf#page=15 
+https://static.dev.sifive.com/U54-MC-RVCoreIP.pdf#page=16
 
 This link contains the information on how to configure the HPM values to change which statistics are recorded in which register. Section 3.11 and table 3.2 have the necessary information. In order to change these value, you need to modify the linux boot loader.
 
