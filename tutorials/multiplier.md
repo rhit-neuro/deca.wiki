@@ -312,6 +312,8 @@ excludeFilter in unmanagedSources := ...
 
 
 ### Verilator tests
+For detailed explanation on how to write verilator tests and use the verilator, go [here](tutorials/Verilator).
+
 ### Build Rocket Chip
 
 For a general explanation on how to build the rocket chip, go [here](https://ada.csse.rose-hulman.edu/neuroprocessor-group/deca#building-a-rocket-chip). For the specific example, enter the following 3 lines on the command line. 
