@@ -114,10 +114,60 @@ class MyMultState extends Module{
 
        printf("req: ready %d   valid %d -- resp:  ready %d  valid %d -- %d * %d = %d\n",
      io.req.ready, io.req.valid, io.resp.ready, io.resp.valid, io.req.bits.one, io.req.bits.two, io.resp.bits.out)
-
 }
 ```
 ### Test accelerator
+```bash
+cd /project/rocc/sbt/tests
+```
+
+```bash
+mkdir myMultState
+cd myMultState
+```
+
+```bash
+touch MyMultStateTest.scala
+```
+
+```scala
+//Code for testing
+```
+
+```bash
+touch Launcher.scala
+```
+
+```scala
+package myMultState
+
+import chisel3._
+import chisel3.iotesters.{Driver, TesterOptionsManager}
+import utils.TesterRunner
+
+object Launcher {
+  val tests = Map(
+    "MyMultState" -> { (manager: TesterOptionsManager) =>
+       Driver.execute(() => new MyMultState(), manager) {
+         (c) => new MyMultStateTests(c)
+       }
+    }
+  )
+
+  def main(args: Array[String]): Unit = {
+    TesterRunner("myMultState", tests, args)
+  }
+}
+```
+
+```bash
+sbt
+```
+
+```bash
+sbt:chisel-lut> test:runMain myMultState.Launcher MyMultState
+```
+
 ### Integrate accelerator with rocket chip
 ### Verilator tests
 ### Build Rocket Chip
