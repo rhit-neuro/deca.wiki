@@ -1,4 +1,5 @@
 # Verilator
+[Snippet]($23)
 The verilator is a cycle-accurate verilog simulator that is include in the [rocket-chip] directory that is used in the [fpga-zynq] repository inside our [deca] repository. These verilator simulations are compiled and ran inside the emulator folder. The verilator can be used to test the custom accelerator that is created by showing a cycle by cycle output of what happens when running specific tests written in either c or assembly.
 
 ## Development Environment
