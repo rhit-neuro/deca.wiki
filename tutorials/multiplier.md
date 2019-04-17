@@ -172,7 +172,12 @@ sbt:chisel-lut> test:runMain myMultState.Launcher MyMultState
 ### Verilator tests
 ### Build Rocket Chip
 
-
+```bash
+make rocket CONFIG=ZynqFPGAMyMultStateConfig ROCKETCHIP_ADDONS=accelerators
+make project CONFIG=ZynqFPGAMyMultStateConfig ROCKETCHIP_ADDONS=accelerators
+make CONFIG=ZynqFPGAMyMultStateConfig ROCKETCHIP_ADDONS=accelerators
+```
+[link](https://ada.csse.rose-hulman.edu/neuroprocessor-group/deca#building-a-rocket-chip)
 ## Software
 ### Development environment
 At this point you should either exit the rcenv Docker container (using the `exit` command or the `ctrl`+`D` keyboard shortcut) or open a new terminal fof software development.
