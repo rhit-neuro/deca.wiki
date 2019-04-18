@@ -170,6 +170,7 @@ make CONFIG=MyAcceleratorConfig
 ./emulator-freechips.rocketchip.system-MyAcceleratorConfig +verbose MyAccelerator-p-MyAcceleratorTest_0 2> $OUTPUT_FILE
 popd
 ```
+Inspect the `OUTPUT.txt` file inside the deca/fpga-zynq/rocket-chip/emulator file to see if your test passed or not.
 
 ## Helpful Resources
 
