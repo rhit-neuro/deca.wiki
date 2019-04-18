@@ -124,7 +124,7 @@ git apply -R ../../../../../verilator-tests/myaccelerator_tests.patch
 popd
 ```
 
-Now, we want to move the verilator tests to a folder in deca.
+Now, we want to move the verilator tests to a folder in deca/verilator-tests.
 
 ```bash
 mkdir -p output
@@ -167,7 +167,7 @@ Now, go to the `fpga-zynq/rocket-chip/emulator` folder, make the accelerator in 
 ```bash
 pushd ../fpga-zynq/rocket-chip/emulator
 make CONFIG=MyAcceleratorConfig
-./emulator-freechips.rocketchip.system-$CONFIG +verbose $ACCELERATOR-p-$TEST 2> $OUTPUT_FILE
+./emulator-freechips.rocketchip.system-MyAcceleratorConfig +verbose MyAccelerator-p-MyAcceleratorTest_0 2> $OUTPUT_FILE
 popd
 ```
 
