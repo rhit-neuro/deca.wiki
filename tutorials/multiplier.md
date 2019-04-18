@@ -1,4 +1,6 @@
 # Multiplier Accelerator Tutorial
+This tutorial will walk you through the steps to create a simple RoCC accelerator that will multiply two integers. The tutorial covers how to create the hardware accelerator, how to write software that utilizes it, and how to run it on RISC-V Linux on a Zedboard.
+
   - [Hardware](#hardware)
     - [Development environment](#development-environment)
     - [Design accelerator](#design-accelerator)
@@ -342,7 +344,7 @@ Inside myMultStateTest_0.s, put the following assembly:
 start:
 
     RVTEST_CODE_BEGIN
-    
+
     li x12, 6
     li x13, 7
     ROCC_INSTRUCTION_RAW_R_R_R(CUSTOM_X,11, 12, 13, FUNCT_DO_MULT)   # call doMult macro that is defined in multiplier.h
@@ -356,7 +358,7 @@ fail:
     RVTEST_CODE_END # End of test code
 
 RVTEST_DATA_BEGIN
-  
+
 RVTEST_DATA_END
 ```
 
@@ -467,14 +469,14 @@ all: $(tests_dump)
 # Clean up
 
 clean:
-	rm -rf $(junk) 
+	rm -rf $(junk)
 ```
 #### Compiling and Building Assembly Tests
 
 
 ### Build Rocket Chip
 
-For a general explanation on how to build the rocket chip, go [here](https://ada.csse.rose-hulman.edu/neuroprocessor-group/deca#building-a-rocket-chip). For the specific example, enter the following 3 lines on the command line. 
+For a general explanation on how to build the rocket chip, go [here](https://ada.csse.rose-hulman.edu/neuroprocessor-group/deca#building-a-rocket-chip). For the specific example, enter the following 3 lines on the command line.
 
 ```bash
 make rocket CONFIG=ZynqFPGAMyMultStateConfig ROCKETCHIP_ADDONS=accelerators
