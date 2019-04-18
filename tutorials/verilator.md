@@ -104,7 +104,7 @@ Download [assembly-tests-base.patch](https://ada.csse.rose-hulman.edu/neuroproce
 ## Compiling and Building Assembly Tests
 You should now have all the necessary things to compile and build the assembly tests. The following assumes you are in the `deca/verilator-tests` folder.
 
-You can create a script so you don't have to retype the same steps everytime. See [build-custom-mult-tests.sh](../scripts/build-custom-mult-tests.sh) for an example of a script
+You can create a script so you don't have to retype the same steps everytime. See [build-custom-mult-tests.sh](https://ada.csse.rose-hulman.edu/neuroprocessor-group/deca/blob/master/scripts/build-custom-mult-tests.sh) for an example of a script
 
 First, you need to add symbolic links to your myaccelerator test assembly files along with then necessary header files.
 
