@@ -24,7 +24,7 @@ Create an assembly file
 touch myAcceleratorTest_0.S
 ```
 
-Use the following template for the assembly file. See [doMult.S](mult/doMult.S) for an example.
+Use the following template for the assembly file. See [doMult.S](https://ada.csse.rose-hulman.edu/neuroprocessor-group/deca/blob/master/verilator-tests/mult/doMult.S) for an example.
 
 ```assembly
 #include "riscv_test.h"
