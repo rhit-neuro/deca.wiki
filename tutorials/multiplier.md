@@ -449,6 +449,9 @@ make CONFIG=MyMultStateAcceleratorConfig
 ./emulator-freechips.rocketchip.system-MyMultStateAcceleratorConfig +verbose myMultState-p-myMultStateTest_0 2> OUTPUT.txt
 popd
 ```
+
+Inspect the `OUTPUT.txt` file inside the deca/fpga-zynq/rocket-chip/emulator file to see if your test passed or not. It should have passed.
+
 ### Build Rocket Chip
 
 For a general explanation on how to build the rocket chip, go [here](https://ada.csse.rose-hulman.edu/neuroprocessor-group/deca#building-a-rocket-chip). For the specific example, enter the following 3 lines on the command line.
