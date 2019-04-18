@@ -43,7 +43,7 @@ git submodule update --init --recursive
 This will download all submodules required for development. **You need to do this inside the docker container**.
 
 ### Design accelerator
-Now, you want to go to the /project/rocc/accelerators directory so you create your accelerator.
+Now, you want to go to the /project/rocc/accelerators directory so you  can create your accelerator.
 
 ```bash
 cd /project/rocc/accelerators
@@ -54,10 +54,13 @@ For each new accelerator, we create a new folder for it.
 mkdir myMultState
 cd myMultState
 ```
+Create a file called `MyMultState.scala`.
 
 ```bash
 touch MyMultState.scala
 ```
+
+Put the following into `MyMultState.scala`.
 
 ```scala
 // Used to test the functionality of the RoCC Interface
@@ -118,27 +121,61 @@ class MyMultState extends Module{
      io.req.ready, io.req.valid, io.resp.ready, io.resp.valid, io.req.bits.one, io.req.bits.two, io.resp.bits.out)
 }
 ```
+
 ### Test accelerator
+Now we want to go to `/project/rocc/sbt/tests` in order to create the tests for `MyMultState.scala` then create a folder called `myMultState` and create the files `MyMultStateTest.scala` and `Launcher.scala.
+
 ```bash
 cd /project/rocc/sbt/tests
-```
-
-```bash
 mkdir myMultState
 cd myMultState
-```
-
-```bash
 touch MyMultStateTest.scala
-```
-
-```scala
-//Code for testing
-```
-
-```bash
 touch Launcher.scala
 ```
+
+Put the following inside `MyMultStateTest.scala`:
+
+```scala
+package multState
+
+import chisel3.iotesters.{ChiselFlatSpec, Driver, PeekPokeTester}
+import chisel3.iotesters.PeekPokeTester
+import chisel3._
+
+class MultStateTest(c: MultState) extends PeekPokeTester(c) {
+
+     // s_idle
+     poke(c.io.req.bits.one,5.U)
+     poke(c.io.req.bits.two,10.U)
+     poke(c.io.req.valid,true.B)
+     expect(c.io.req.ready,true.B)
+     expect(c.io.resp.valid,false.B)
+     step(1)
+     // s_mult
+     poke(c.io.resp.ready,true.B)
+     expect(c.io.req.ready,false.B)
+     expect(c.io.resp.valid,false.B)
+     step(1)
+     //s_m_wait
+     expect(c.io.req.ready,false.B)
+     expect(c.io.resp.valid,false.B)
+     step(1)
+     //s_wait
+     expect(c.io.req.ready,false.B)
+     expect(c.io.resp.valid,false.B)
+     step(1)
+     expect(c.io.req.ready,false.B)
+     expect(c.io.resp.valid,true.B)
+     expect(c.io.resp.bits.out,50.U)
+     //s_resp
+     step(1)
+     //s_idle
+     expect(c.io.req.ready,true.B)
+     expect(c.io.resp.valid,false.B)
+}
+```
+
+Put the following inside `Launcher.scala`:
 
 ```scala
 package myMultState
@@ -162,28 +199,27 @@ object Launcher {
 }
 ```
 
+Now, start up the sbt command line.
+
 ```bash
 sbt
 ```
+
+Then, in the sbt command line, launch the test for `MyMultState.scala`.
 
 ```bash
 sbt:chisel-lut> test:runMain myMultState.Launcher MyMultState
 ```
 
 ### Integrate accelerator with rocket chip
-Now, we need to [integrate the accelerator with the rocket chip](https://ada.csse.rose-hulman.edu/neuroprocessor-group/deca/tree/master/rocc/accelerators). First, you need to go to the /project/rocc/accelerators/myMultState directory.
+Now, we need to [integrate the accelerator with the rocket chip](https://ada.csse.rose-hulman.edu/neuroprocessor-group/deca/tree/master/rocc/accelerators). First, you need to go to the /project/rocc/accelerators/myMultState directory and create our interface scala file that helps connect our accelerator to the Rocket Chip.
 
 ```bash
 cd /project/rocc/accelerators/myMultState
-```
-
-Now we need to create our interface scala file that helps connect our accelerator to the Rocket Chip.
-
-```bash
 touch MyMultStateAccelerator.scala
 ```
 
-Now you need to put the following code inside MyMultStateAccelerator.scala.
+Put the following code inside `MyMultStateAccelerator.scala`:
 
 ```scala
 package myMultState
@@ -274,15 +310,18 @@ class MyMultStateAcceleratorModule(outer: MultStateAccelerator, n: Int = 4)(impl
 }
 ```
 
+Now we need to add configurations inside `/project/rocc/accelerators/config/AcceleratorConfigs.scala`.
+
 ```bash
 cd /project/rocc/accelerators/config
 ```
 
-```scala
-import myMultState._
-```
+Put the following inside `AcceleratorConfigs.scala`:
 
 ```scala
+// The following line goes with the rest of the imports
+import myMultState._
+
 // My Multiply State Accelerator
 class MyMultStateAcceleratorConfig extends Config(
  new WithMyMultStateAccelerator ++ new DefaultConfig)
@@ -300,18 +339,21 @@ class WithMyMultStateAccelerator extends Config((site, here, up) => {
 })
 ```
 
+Now, we need to go to `/project/rocc/sbt/` and edit the file `build.sbt`.
+
 ```bash
 cd /project/rocc/sbt
 ```
+Inside `build.sbt`, look for the following line:
 
 ```scala
 excludeFilter in unmanagedSources := ...
 ```
+At the end of that line (do not delete anything), add the following:
 
 ```scala
 || "MyMultStateAccelerator.scala"
 ```
-
 
 ### Verilator tests
 For detailed explanation on how to write general verilator tests and use the verilator, go [here](tutorials/Verilator).
@@ -383,7 +425,7 @@ Download [assembly-tests-base.patch](https://ada.csse.rose-hulman.edu/neuroproce
 
 #### Things you need to change
 -   `+include $(src_dir)/myAccelerator/Makefrag` - change `myAccelerator` to `myMultState`
--   `+$(eval $(call compile_template,myaccelerator,-march=rv64g -mabi=lp64))` - change `myaccelerator` to `myMultState` 
+-   `+$(eval $(call compile_template,myaccelerator,-march=rv64g -mabi=lp64))` - change `myaccelerator` to `myMultState`
 -   `+accelerators = myaccelerator-v-myAcceleratorTest_0 myaccelerator-p-myAcceleratorTest_0` - change `myaccelerator` to `myMultState` and `myAcceleratorTest_0` to `myMultStateTest_0`
 
 #### Compiling and Building Assembly Tests
