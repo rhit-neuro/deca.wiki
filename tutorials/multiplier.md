@@ -387,8 +387,68 @@ Download [assembly-tests-base.patch](https://ada.csse.rose-hulman.edu/neuroproce
 -   `+accelerators = myaccelerator-v-myAcceleratorTest_0 myaccelerator-p-myAcceleratorTest_0` - change `myaccelerator` to `myMultState` and `myAcceleratorTest_0` to `myMultStateTest_0`
 
 #### Compiling and Building Assembly Tests
+You should now have all the necessary things to compile and build the assembly tests. The following assumes you are in the `/project/verilator-tests` folder.
 
+First, you need to add symbolic links to the `/project/verilator-tests/myMultState` and `/project/verilator-tests/custom` folders.
 
+```bash
+ln -s $(pwd)/myMultState $(pwd)/../fpga-zynq/rocket-chip/riscv-tools/riscv-tests/isa/myMultState
+ln -s $(pwd)/macros/custom $(pwd)/../fpga-zynq/rocket-chip/riscv-tools/riscv-tests/isa/macros/custom
+```
+
+Now, you need to apply the patch you created above, clean the directory, compile and build our tests, then undo the patch.
+
+```bash
+pushd ../fpga-zynq/rocket-chip/riscv-tools/riscv-tests/isa/
+git apply ../../../../../verilator-tests/MyMultState_tests.patch
+make clean
+make all
+git apply -R ../../../../../verilator-tests/MyMultState_tests.patch
+popd
+```
+
+Now, we want to move the verilator tests to a folder in /project/verilator-tests.
+
+```bash
+mkdir -p output
+
+mv ../fpga-zynq/rocket-chip/riscv-tools/riscv-tests/isa/myMultState-p-myMultStateTest_0 output
+mv ../fpga-zynq/rocket-chip/riscv-tools/riscv-tests/isa/myMultState-v-myMultStateTest_0 output
+
+Now lets remove all the dump files in the isa directory and unlink the symbolic links we added above.
+
+```bash
+rm -f ../fpga-zynq/rocket-chip/riscv-tools/riscv-tests/isa/*.dump
+
+rm -f $(pwd)/../fpga-zynq/rocket-chip/riscv-tools/riscv-tests/isa/myMultState
+rm -f  $(pwd)/../fpga-zynq/rocket-chip/riscv-tools/riscv-tests/isa/macros/custom
+```
+#### Run Verilator
+Now you are ready to run your tests on the verilator.
+
+First, start off by uninstalling and reinstalling the symlinks.
+
+```bash
+pushd ../scripts
+./uninstall-symlinks.sh
+./install-symlinks.sh
+popd
+```
+
+Now, we need to put the verilator test we just created into the `fpga-zynq/rocket-chip/emulator` folder.
+
+```bash
+cp output/myMultState-p-myMultStateTest_0 ../fpga-zynq/rocket-chip/emulator
+```
+
+Now, go to the `fpga-zynq/rocket-chip/emulator` folder, make the accelerator in the emulator, and run the test(s).
+
+```bash
+pushd ../fpga-zynq/rocket-chip/emulator
+make CONFIG=MyMultStateAcceleratorConfig
+./emulator-freechips.rocketchip.system-MyMultStateAcceleratorConfig +verbose myMultState-p-myMultStateTest_0 2> OUTPUT.txt
+popd
+```
 ### Build Rocket Chip
 
 For a general explanation on how to build the rocket chip, go [here](https://ada.csse.rose-hulman.edu/neuroprocessor-group/deca#building-a-rocket-chip). For the specific example, enter the following 3 lines on the command line.
