@@ -3,9 +3,9 @@
 
 In order to get the statistic collection functional, you need to make a change to riscv pk. Look at "Changing the HPMs" for the process.
 
-After making those changes, the processor collection should be fully functional on the rocketchip implementation. 
+After making those changes, the processor collection should be fully functional on the rocketchip implementation.
 
-https://ada.csse.rose-hulman.edu/neuroprocessor-group/statistics-gathering has the necessary code for collecting statistics, and the instructions to follow in order to get them up and running.
+https://github.com/rhit-neuro/statistics-gathering has the necessary code for collecting statistics, and the instructions to follow in order to get them up and running.
 
 ## More in-depth
 
@@ -26,7 +26,7 @@ https://static.dev.sifive.com/U54-MC-RVCoreIP.pdf#page=16
 
 This link contains the information on how to configure the HPM values to change which statistics are recorded in which register. Section 3.11 and table 3.2 have the necessary information. In order to change these value, you need to modify the linux boot loader.
 
-firesim-software/riscv-pk/machine/minit.c is the file that needs to be changed. Specifically, the following code needs to be added to mstatus_init() 
+firesim-software/riscv-pk/machine/minit.c is the file that needs to be changed. Specifically, the following code needs to be added to mstatus_init()
 
 ```
 // Set the HPM event selectors as desired for your specific micro-architecture
@@ -61,7 +61,7 @@ write_csr(mhpmevent30,    0b00000000000000000000100000000010);
 write_csr(mhpmevent31,    0b00000000000000000001000000000010);
 ```
 
-After adding the code, follow the instructions in the Multiplier tutorial under the linux section to recompile it. 
+After adding the code, follow the instructions in the Multiplier tutorial under the linux section to recompile it.
 
 If you want to change which HPM records what, change these binary numbers, setting the bits high for what you want to record. For example, if you want HPM 16 to record both Load-use interlock AND Long-latency interlock, you would change
 `write_csr(mhpmevent16,    0b00000000000000000000000100000001);`

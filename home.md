@@ -1,1 +1,1 @@
-The point of this Wiki is to provide a tutorial on how to use the `deca` platform. Head over to the [Multiplier](tutorials/multiplier) for a good place to start.
+The point of this Wiki is to provide a tutorial on how to use the `deca` platform. Head over to the [Multiplier](multiplier) for a good place to start.

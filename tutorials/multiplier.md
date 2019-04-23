@@ -23,18 +23,18 @@ This tutorial will walk you through the steps to create a simple RoCC accelerato
     - [Run on ZedBoard](#run-on-zedboard)
 
 ## Hardware
-The only thing you'll want to do before starting the hardware section is clone the [`deca`](https://ada.csse.rose-hulman.edu/neuroprocessor-group/deca) repo:
+The only thing you'll want to do before starting the hardware section is clone the [`deca`](https://github.com/rhit-neuro/deca) repo:
 ```bash
 # Use this if you have SSH keys setup with gitlab
-git clone git@ada.csse.rose-hulman.edu:neuroprocessor-group/deca.git
+git clone git@github.com:rhit-neuro/deca.git
 # Otherwise, clone with the https link
-git clone https://ada.csse.rose-hulman.edu/neuroprocessor-group/deca.git
+git clone https://github.com/rhit-neuro/deca.git
 ```
 
 ### Development environment
-We use Docker to simplify setting up development environments. Follow the instructions [here](https://ada.csse.rose-hulman.edu/neuroprocessor-group/deca-docker/blob/master/README.md#setting-up-docker) to setup Docker.
+We use Docker to simplify setting up development environments. Follow the instructions [here](https://github.com/rhit-neuro/deca-docker/blob/master/README.md#setting-up-docker) to setup Docker.
 
-After installing Docker, follow the instructions in [deca-docker/rocket-chip-env](https://ada.csse.rose-hulman.edu/neuroprocessor-group/deca-docker/tree/master/rocket-chip-env#running-for-the-first-time) to setup your Docker container for hardware development. These instructions will startup a Docker container with the name `rcenv`. **You'll want to be sure you're using this container for the rest of the hardware subsections**
+After installing Docker, follow the instructions in [deca-docker/rocket-chip-env](https://github.com/rhit-neuro/deca-docker/tree/master/rocket-chip-env#running-for-the-first-time) to setup your Docker container for hardware development. These instructions will startup a Docker container with the name `rcenv`. **You'll want to be sure you're using this container for the rest of the hardware subsections**
 
 Inside your Docker container, run:
 ```bash
@@ -212,7 +212,7 @@ sbt:chisel-lut> test:runMain myMultState.Launcher MyMultState
 ```
 
 ### Integrate accelerator with rocket chip
-Now, we need to [integrate the accelerator with the rocket chip](https://ada.csse.rose-hulman.edu/neuroprocessor-group/deca/tree/master/rocc/accelerators). First, you need to go to the /project/rocc/accelerators/myMultState directory and create our interface scala file that helps connect our accelerator to the Rocket Chip.
+Now, we need to [integrate the accelerator with the rocket chip](https://github.com/rhit-neuro/deca/tree/master/rocc/accelerators). First, you need to go to the /project/rocc/accelerators/myMultState directory and create our interface scala file that helps connect our accelerator to the Rocket Chip.
 
 ```bash
 cd /project/rocc/accelerators/myMultState
@@ -356,7 +356,7 @@ At the end of that line (do not delete anything), add the following:
 ```
 
 ### Verilator tests
-For detailed explanation on how to write general verilator tests and use the verilator, go [here](tutorials/Verilator).
+For detailed explanation on how to write general verilator tests and use the verilator, go [here](Verilator).
 
 #### Write assembly tests
 First, we will go to the verilator-tests folder and create a folder, where we will create our assembly test.
@@ -421,7 +421,7 @@ spike_tests += $(myMultState_p_tests) $(myMultState_v_tests)
 
 Now you will need to create a patch for `/project/fpga-zynq/rocket-chip/riscv-tools/riscv-tests/isa`. This is the directory where the assembly tests are compiled and built.
 
-Download [assembly-tests-base.patch](https://ada.csse.rose-hulman.edu/neuroprocessor-group/deca/snippets/26) and use that as your base patch. Put this in the `/project/verilator-tests` folder and name it, `MyMultState_tests.patch`.
+Download [assembly-tests-base.patch](https://gist.github.com/heidecjj/a03fda51fb43a7cc086b606ff2adbdc4) and use that as your base patch. Put this in the `/project/verilator-tests` folder and name it, `MyMultState_tests.patch`.
 
 #### Things you need to change
 -   `+include $(src_dir)/myAccelerator/Makefrag` - change `myAccelerator` to `myMultState`
@@ -496,7 +496,7 @@ Inspect the `OUTPUT.txt` file inside the deca/fpga-zynq/rocket-chip/emulator fil
 
 ### Build Rocket Chip
 
-For a general explanation on how to build the rocket chip, go [here](https://ada.csse.rose-hulman.edu/neuroprocessor-group/deca#building-a-rocket-chip). For the specific example, enter the following 3 lines on the command line.
+For a general explanation on how to build the rocket chip, go [here](https://github.com/rhit-neuro/deca#building-a-rocket-chip). For the specific example, enter the following 3 lines on the command line.
 
 ```bash
 make rocket CONFIG=ZynqFPGAMyMultStateConfig ROCKETCHIP_ADDONS=accelerators
@@ -509,7 +509,7 @@ At this point you should either exit the rcenv Docker container (using the `exit
 
 Create a directory somewhere for your code to go in. We recommend putting this directory outside of your `deca` directory to help prevent you from accidentally committing code that doesn't belong in `deca`. For this tutorial, we'll assume you named your code directory `mult-code`.
 
-The [rocket-chip-env](https://ada.csse.rose-hulman.edu/neuroprocessor-group/deca-docker/tree/master/rocket-chip-env) Docker image will work for the simple program we'll write in this tutorial. In general, you'll want to create a new Docker image based on our [riscv-env](https://ada.csse.rose-hulman.edu/neuroprocessor-group/deca-docker/tree/master/riscv-env) image that contains any dependencies that your code has. Our [neuro-simulation-env](https://ada.csse.rose-hulman.edu/neuroprocessor-group/deca-docker/tree/master/neuro-simulation-env) is an example of such an image that extends [riscv-env](https://ada.csse.rose-hulman.edu/neuroprocessor-group/deca-docker/tree/master/riscv-env) and has all the dependencies for our [parallel-neuro-simulation](https://ada.csse.rose-hulman.edu/neuroprocessor-group/parallel-neuro-simulation) code.
+The [rocket-chip-env](https://github.com/rhit-neuro/deca-docker/tree/master/rocket-chip-env) Docker image will work for the simple program we'll write in this tutorial. In general, you'll want to create a new Docker image based on our [riscv-env](https://github.com/rhit-neuro/deca-docker/tree/master/riscv-env) image that contains any dependencies that your code has. Our [neuro-simulation-env](https://github.com/rhit-neuro/deca-docker/tree/master/neuro-simulation-env) is an example of such an image that extends [riscv-env](https://github.com/rhit-neuro/deca-docker/tree/master/riscv-env) and has all the dependencies for our [parallel-neuro-simulation](https://github.com/rhit-neuro/parallel-neuro-simulation) code.
 
 Start a new `rocket-chip-env` container with access to your `mult-code` folder:
 ```bash
@@ -536,7 +536,7 @@ Then create a `multiplier.h` file in your `mult-code` directory with the followi
 #define doMult(rocc_rd, rocc_rs1, rocc_rs2) \
     ROCC_INSTRUCTION(0, rocc_rd, rocc_rs1, rocc_rs2, FUNCT_DO_MULT)
 ```
-Remember that you can create this file with your favorite editor outside of your Docker container. See [Custom Instructions](tutorials/custom-instructions#multiplierh) for an explanation of this header file.
+Remember that you can create this file with your favorite editor outside of your Docker container. See [Custom Instructions](custom-instructions#multiplierh) for an explanation of this header file.
 ### C/C++ code
 Create a `multiplier.c` file in your `mult-code` directory with the following contents:
 ```C
@@ -559,7 +559,7 @@ int main(int argc, char** argv) {
     return 0;
 }
 ```
-See [Custom Instructions](tutorials/custom-instructions#multiplierc) for an explanation of this file. Essentially, `multiplier.c` is a normal C program that uses our `doMult` macro to interface with our custom multiplier accelerator.
+See [Custom Instructions](custom-instructions#multiplierc) for an explanation of this file. Essentially, `multiplier.c` is a normal C program that uses our `doMult` macro to interface with our custom multiplier accelerator.
 
 ### Compile
 Compilation is straightforward, just make sure you're inside your `mult-sw` Docker container in the `/project` directory. Running the following will compile your code to a `multiplier` executable:
@@ -570,12 +570,12 @@ riscv64-unknown-elf-gcc -static -o multiplier multiplier.c
 
 ## Linux
 ### Development environment
-Follow the instructions in [deca-docker/firesim-software-env](https://ada.csse.rose-hulman.edu/neuroprocessor-group/deca-docker/tree/master/firesim-software-env#running-for-the-first-time) to setup your development environment. These instructions will create a Docker container named `fsenv`. When the instructions mention `<firesim-software repo location>`, they are referring to the `firesim-software` directory in `deca`.
+Follow the instructions in [deca-docker/firesim-software-env](https://github.com/rhit-neuro/deca-docker/tree/master/firesim-software-env#running-for-the-first-time) to setup your development environment. These instructions will create a Docker container named `fsenv`. When the instructions mention `<firesim-software repo location>`, they are referring to the `firesim-software` directory in `deca`.
 
 ### Performance counters
-For a detailed explanation of performance counters, see [Performance Counters](tutorials/statistics). Performance counters are special registers for counting specific processor events (e.g. floating point operations, cache misses, etc.). These counters can be recorded while a program runs to measure its performance. We have a program for reading and recording these counters, [statistics-gathering](https://ada.csse.rose-hulman.edu/neuroprocessor-group/statistics-gathering). You should go ahead and compile this program now. Open a new terminal and run the following:
+For a detailed explanation of performance counters, see [Performance Counters](statistics). Performance counters are special registers for counting specific processor events (e.g. floating point operations, cache misses, etc.). These counters can be recorded while a program runs to measure its performance. We have a program for reading and recording these counters, [statistics-gathering](https://github.com/rhit-neuro/statistics-gathering). You should go ahead and compile this program now. Open a new terminal and run the following:
 ```bash
-git clone git@ada.csse.rose-hulman.edu:neuroprocessor-group/statistics-gathering.git
+git clone git@github.com:rhit-neuro/statistics-gathering.git
 cd statistics-gathering
 docker run -it --rm -v $(pwd):/project docker.csse.rose-hulman.edu/neuroprocessor-group/deca-docker/firesim-software-env
 make
@@ -585,7 +585,7 @@ This will produce a RISC-V executable named `hpm_counters`.
 
 RISC-V lets you specify which events should be counted by performance counters. This configuration must be done in the bootloader which requires us to modify the bootloader and recompile it with Linux.
 
-We created a patch that sets up the performance counters to count events that we deemed important. You can see which counters count what [here](https://ada.csse.rose-hulman.edu/neuroprocessor-group/statistics-gathering/blob/master/default_hpm_values.txt). Run the following in your `fsenv` Docker container to setup your performance counters:
+We created a patch that sets up the performance counters to count events that we deemed important. You can see which counters count what [here](https://github.com/rhit-neuro/statistics-gathering/blob/master/default_hpm_values.txt). Run the following in your `fsenv` Docker container to setup your performance counters:
 ```bash
 git submodule update --init
 cd riscv-pk

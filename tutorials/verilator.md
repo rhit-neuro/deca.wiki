@@ -1,8 +1,8 @@
 # Verilator
-The verilator is a cycle-accurate verilog simulator that is included in the [rocket-chip](https://github.com/freechipsproject/rocket-chip/tree/7cd3352c3b802c3c50cb864aee828c6106414bb3) directory that is used in the [fpga-zynq](https://github.com/ucb-bar/fpga-zynq) repository inside our [deca](https://ada.csse.rose-hulman.edu/neuroprocessor-group/deca) repository. These verilator simulations are compiled and ran inside the emulator folder. The verilator can be used to test the custom accelerator that is created by showing a cycle by cycle output of what happens when running specific tests written in either c or assembly.
+The verilator is a cycle-accurate verilog simulator that is included in the [rocket-chip](https://github.com/freechipsproject/rocket-chip/tree/7cd3352c3b802c3c50cb864aee828c6106414bb3) directory that is used in the [fpga-zynq](https://github.com/ucb-bar/fpga-zynq) repository inside our [deca](https://github.com/rhit-neuro/deca) repository. These verilator simulations are compiled and ran inside the emulator folder. The verilator can be used to test the custom accelerator that is created by showing a cycle by cycle output of what happens when running specific tests written in either c or assembly.
 
 ## Development Environment
-We used docker to simplify setting up development environments. Make sure you are using your container for the docker image, [deca-docker/rocket-chip-env](https://ada.csse.rose-hulman.edu/neuroprocessor-group/deca-docker/tree/master/rocket-chip-env#running-for-the-first-time). Look inside this repository for instructions on how to run your docker container for the deca repository.
+We used docker to simplify setting up development environments. Make sure you are using your container for the docker image, [deca-docker/rocket-chip-env](https://github.com/rhit-neuro/deca-docker/tree/master/rocket-chip-env#running-for-the-first-time). Look inside this repository for instructions on how to run your docker container for the deca repository.
 
 ## Writing Assembly Tests
 The first step to using the verilator is to write custom assembly tests. This is done inside the `deca/verilator-tests` folder.
@@ -24,7 +24,7 @@ Create an assembly file
 touch myAcceleratorTest_0.S
 ```
 
-Use the following template for the assembly file. See [doMult.S](https://ada.csse.rose-hulman.edu/neuroprocessor-group/deca/blob/master/verilator-tests/mult/doMult.S) for an example.
+Use the following template for the assembly file. See [doMult.S](https://github.com/rhit-neuro/deca/blob/master/verilator-tests/mult/doMult.S) for an example.
 
 ```assembly
 #include "riscv_test.h"
@@ -93,7 +93,7 @@ spike_tests += $(myaccelerator_p_tests) $(myaccelrator_v_tests)
 ### Create the necessary patch file
 Now you will need to create a patch for `deca/fpga-zynq/rocket-chip/riscv-tools/riscv-tests/isa`. This is the directory where the assembly tests are compiled and built.
 
-Download [assembly-tests-base.patch](https://ada.csse.rose-hulman.edu/neuroprocessor-group/deca/snippets/26) and use that as your base patch. Put this in the `deca/verilator-tests` folder and name it, `MyAccelerator_tests.patch`.
+Download [assembly-tests-base.patch](https://gist.github.com/heidecjj/a03fda51fb43a7cc086b606ff2adbdc4) and use that as your base patch. Put this in the `deca/verilator-tests` folder and name it, `MyAccelerator_tests.patch`.
 
 #### Things you need to change
 -   `MyAccelerator_tests.patch` - change `MyAccelerator` to the name of your accelerator, keeping the suffix `_tests.patch`
@@ -104,7 +104,7 @@ Download [assembly-tests-base.patch](https://ada.csse.rose-hulman.edu/neuroproce
 ## Compiling and Building Assembly Tests
 You should now have all the necessary things to compile and build the assembly tests. The following assumes you are in the `deca/verilator-tests` folder.
 
-You can create a script so you don't have to retype the same steps everytime. See [build-custom-mult-tests.sh](https://ada.csse.rose-hulman.edu/neuroprocessor-group/deca/blob/master/scripts/build-custom-mult-tests.sh) for an example of a script
+You can create a script so you don't have to retype the same steps everytime. See [build-custom-mult-tests.sh](https://github.com/rhit-neuro/deca/blob/master/scripts/build-custom-mult-tests.sh) for an example of a script
 
 First, you need to add symbolic links to your myaccelerator test assembly files along with then necessary header files.
 
@@ -174,4 +174,4 @@ Inspect the `OUTPUT.txt` file inside the deca/fpga-zynq/rocket-chip/emulator fil
 
 ## Helpful Resources
 
-The [riscv-tests](https://github.com/riscv/riscv-tests/tree/ba39c5fc2885eb1400d6f9e13ae6c7588c1c1241) repository explains more on how writing the assembly tests work. 
+The [riscv-tests](https://github.com/riscv/riscv-tests/tree/ba39c5fc2885eb1400d6f9e13ae6c7588c1c1241) repository explains more on how writing the assembly tests work.
