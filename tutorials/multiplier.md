@@ -136,13 +136,13 @@ touch Launcher.scala
 Put the following inside `MyMultStateTest.scala`:
 
 ```scala
-package multState
+package myMultState
 
 import chisel3.iotesters.{ChiselFlatSpec, Driver, PeekPokeTester}
 import chisel3.iotesters.PeekPokeTester
 import chisel3._
 
-class MultStateTest(c: MultState) extends PeekPokeTester(c) {
+class MyMultStateTest(c: MyMultState) extends PeekPokeTester(c) {
 
      // s_idle
      poke(c.io.req.bits.one,5.U)
@@ -188,7 +188,7 @@ object Launcher {
   val tests = Map(
     "MyMultState" -> { (manager: TesterOptionsManager) =>
        Driver.execute(() => new MyMultState(), manager) {
-         (c) => new MyMultStateTests(c)
+         (c) => new MyMultStateTest(c)
        }
     }
   )
@@ -199,9 +199,10 @@ object Launcher {
 }
 ```
 
-Now, start up the sbt command line.
+`cd` into `/project/rocc/sbt` and then startup the sbt command line.
 
 ```bash
+cd /project/rocc/sbt
 sbt
 ```
 
