@@ -514,7 +514,7 @@ The [rocket-chip-env](https://github.com/rhit-neuro/deca-docker/tree/master/rock
 Start a new `rocket-chip-env` container with access to your `mult-code` folder:
 ```bash
 cd mult-code
-docker run -it -v $(pwd):/project --name mult-sw docker.csse.rose-hulman.edu/neuroprocessor-group/deca-docker/rocket-chip-env
+docker run -it -v $(pwd):/project --name mult-sw rhitdeca/rocket-chip-env
 ```
 This will give you a shell inside your Docker container. Your Docker container has the name `mult-sw`. Make sure to run all compilation commands inside this Docker container.
 
@@ -577,7 +577,7 @@ For a detailed explanation of performance counters, see [Performance Counters](s
 ```bash
 git clone git@github.com:rhit-neuro/statistics-gathering.git
 cd statistics-gathering
-docker run -it --rm -v $(pwd):/project docker.csse.rose-hulman.edu/neuroprocessor-group/deca-docker/firesim-software-env
+docker run -it --rm -v $(pwd):/project rhitdeca/firesim-software-env
 make
 exit
 ```
