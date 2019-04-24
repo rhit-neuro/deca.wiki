@@ -32,7 +32,7 @@ git clone https://github.com/rhit-neuro/deca.git
 ```
 
 ### Development environment
-We use Docker to simplify setting up development environments. Follow the instructions [here](https://github.com/rhit-neuro/deca-docker/blob/master/README.md#setting-up-docker) to setup Docker.
+We use Docker to simplify setting up development environments. Follow the instructions in [Setting Up Docker](https://github.com/rhit-neuro/deca-docker/blob/master/README.md#setting-up-docker) to setup Docker. You can stop when you get to the `Using Docker` section.
 
 After installing Docker, follow the instructions in [deca-docker/rocket-chip-env](https://github.com/rhit-neuro/deca-docker/tree/master/rocket-chip-env#running-for-the-first-time) to setup your Docker container for hardware development. These instructions will startup a Docker container with the name `rcenv`. **You'll want to be sure you're using this container for the rest of the hardware subsections**
 
