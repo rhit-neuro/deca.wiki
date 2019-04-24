@@ -123,7 +123,7 @@ class MyMultState extends Module{
 ```
 
 ### Test accelerator
-Now we want to go to `/project/rocc/sbt/tests` in order to create the tests for `MyMultState.scala` then create a folder called `myMultState` and create the files `MyMultStateTest.scala` and `Launcher.scala.
+Now we want to go to `/project/rocc/sbt/tests` in order to create the tests for `MyMultState.scala` then create a folder called `myMultState` and create the files `MyMultStateTest.scala` and `Launcher.scala`.
 
 ```bash
 cd /project/rocc/sbt/tests
