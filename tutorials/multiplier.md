@@ -213,7 +213,7 @@ sbt:chisel-lut> test:runMain myMultState.Launcher MyMultState
 ```
 
 ### Integrate accelerator with rocket chip
-Now, we need to [integrate the accelerator with the rocket chip](https://github.com/rhit-neuro/deca/tree/master/rocc/accelerators). First, you need to go to the /project/rocc/accelerators/myMultState directory and create our interface scala file that helps connect our accelerator to the Rocket Chip.
+Now, we need to integrate the accelerator with the rocket chip. First, you need to go to the /project/rocc/accelerators/myMultState directory and create our interface scala file that helps connect our accelerator to the Rocket Chip.
 
 ```bash
 cd /project/rocc/accelerators/myMultState
@@ -355,6 +355,8 @@ At the end of that line (do not delete anything), add the following:
 ```scala
 || "MyMultStateAccelerator.scala"
 ```
+
+For an explanation of this section's process, see [deca/rocc/accelerators](https://github.com/rhit-neuro/deca/tree/master/rocc/accelerators).
 
 ### Verilator tests
 For detailed explanation on how to write general verilator tests and use the verilator, go [here](Verilator).
