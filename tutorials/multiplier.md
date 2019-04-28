@@ -543,7 +543,7 @@ Create a `multiplier.c` file in your `mult-code` directory with the following co
 int main(int argc, char** argv) {
     int num1, num2, result;
     if (argc != 3) {
-      printf("Usage: %s <int> <int>\n", agrv[0]);
+      printf("Usage: %s <int> <int>\n", argv[0]);
       return 0;
     }
     num1 = atoi(argv[1]);
