@@ -486,7 +486,7 @@ Inspect the `OUTPUT.txt` file inside the deca/fpga-zynq/rocket-chip/emulator fil
 
 ### Build Rocket Chip
 
-For a general explanation on how to build the rocket chip, go [here](https://github.com/rhit-neuro/deca#building-a-rocket-chip). For the specific example, enter the following 3 lines on the command line.
+For a general explanation on how to build the rocket chip, go [here](https://github.com/rhit-neuro/deca#building-a-rocket-chip). For the specific example, enter the following 3 lines on the command line, making sure to be in the `fpga-zynq/zedboard` directory.
 
 ```bash
 make rocket CONFIG=ZynqFPGAMyMultStateConfig ROCKETCHIP_ADDONS=accelerators
