@@ -7,7 +7,7 @@ This tutorial will walk you through the steps to create a simple RoCC accelerato
     - [Test accelerator](#test-accelerator)
     - [Integrate accelerator with rocket chip](#integrate-accelerator-with-rocket-chip)
     - [Verilator tests](#verilator-tests)
-    - [Build Rocket Chip](#build-rocket-chip-for-the-zedboard)
+    - [Build Rocket Chip for the ZedBoard](#build-rocket-chip-for-the-zedboard)
   - [Software](#software)
     - [Development environment](#development-environment-1)
     - [RoCC macro](#rocc-macro)
@@ -566,12 +566,16 @@ riscv64-unknown-elf-gcc -static -o multiplier multiplier.c
 
 ## Linux
 ### Development environment
-Follow the instructions in [deca-docker/firesim-software-env](https://github.com/rhit-neuro/deca-docker/tree/master/firesim-software-env#running-for-the-first-time) to setup your development environment. These instructions will create a Docker container named `fsenv`. When the instructions mention `<firesim-software repo location>`, they are referring to the `firesim-software` directory in `deca`.
+Outside of any Docker container, open a terminal and `cd` into your `deca` repo. We will create a Docker container named `fsenv` to build Linux.
+```bash
+docker pull rhitdeca/firesim-software-env
+docker run -it -v $(pwd):/project --name fsenv rhitdeca/firesim-software-env:latest bash
+```
 
 ### Performance counters
 For a detailed explanation of performance counters, see [Performance Counters](statistics). Performance counters are special registers for counting specific processor events (e.g. floating point operations, cache misses, etc.). These counters can be recorded while a program runs to measure its performance. We have a program for reading and recording these counters, [statistics-gathering](https://github.com/rhit-neuro/statistics-gathering). You should go ahead and compile this program now. Open a new terminal and run the following:
 ```bash
-git clone git@github.com:rhit-neuro/statistics-gathering.git
+git clone https://github.com/rhit-neuro/statistics-gathering.git
 cd statistics-gathering
 docker run -it --rm -v $(pwd):/project rhitdeca/firesim-software-env
 make
@@ -583,13 +587,14 @@ RISC-V lets you specify which events should be counted by performance counters. 
 
 We created a patch that sets up the performance counters to count events that we deemed important. You can see which counters count what [here](https://github.com/rhit-neuro/statistics-gathering/blob/master/default_hpm_values.txt). Run the following in your `fsenv` Docker container to setup your performance counters:
 ```bash
+cd firesim-software
 git submodule update --init
 cd riscv-pk
 git apply ../../patches/riscv-pk/bbl-perf-counters.patch
 cd ..
 ```
 ### Build Linux
-Now you're ready to build RISC-V Linux. Make sure you're in the `fsenv` Docker container in the `/project` directory before running the following:
+Now you're ready to build RISC-V Linux. Make sure you're in the `fsenv` Docker container in the `/project/firesim-software` directory before running the following:
 ```bash
 ./sw-manager -c br-disk.json build
 ```
