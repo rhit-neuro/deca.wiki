@@ -634,7 +634,7 @@ Insert your SD card into your computer and mount it so you can view the files th
 Safely eject your SD card from your computer.
 
 ### Run on ZedBoard
-| ![](../images/annotated-ZedBoard.png) |
+| ![](images/annotated-ZedBoard.png) |
 | :---: |
 | ZedBoard with important locations marked |
 
@@ -642,11 +642,11 @@ Insert your SD card into the ZedBoard. Connect the ZedBoard to your computer wit
 
 Now you'll need to configure your computer's network to be able to connect to the ZedBoard. In Ubuntu, open the `Network Connections` manager which should look like the image below:
 
-![](../images/network-connections.png)
+![](images/network-connections.png)
 
 Click on `Wired connection 1` and then click `Edit`. On the window that pops up next, click on the `IPv4 Settings` tab. In the `Method:` dropdown, select `Manual` and then click `Add` in the `Addresses` section. Set the IP address to `192.168.1.1` with a netmask of `24`. At this point, your window should look like the image below:
 
-![](../images/editing-wired-connection.png)
+![](images/editing-wired-connection.png)
 
 Click save, then disconnect and reconnect the Ethernet cable from your computer. Now you should be able to connect to the ZedBoard.
 
