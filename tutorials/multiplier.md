@@ -459,6 +459,7 @@ mkdir -p output
 
 mv ../fpga-zynq/rocket-chip/riscv-tools/riscv-tests/isa/myMultState-p-myMultStateTest_0 output
 mv ../fpga-zynq/rocket-chip/riscv-tools/riscv-tests/isa/myMultState-v-myMultStateTest_0 output
+```
 
 Now lets remove all the dump files in the isa directory and unlink the symbolic links we added above.
 
