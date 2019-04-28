@@ -412,7 +412,7 @@ Inside the Makefrag, put the following:
 #-----------------------------------------------------------------------
 
 myMultState_sc_tests = \
-	myMultStateTest-0 \
+	myMultStateTest_0 \
 
 myMultState_p_tests = $(addprefix myMultState-p-, $(myMultState_sc_tests))
 myMultState_v_tests = $(addprefix myMultState-v-, $(myMultState_sc_tests))
