@@ -239,17 +239,13 @@ class MyMultStateAcceleratorModule(outer: MyMultStateAccelerator, n: Int = 4)(im
  val funct = io.cmd.bits.inst.funct
  val doMult = funct === UInt(0)
 
- //val output = RegInit(6.U(64.W))//Wire(UInt(6,64))
-
  val one = RegInit(7.U(64.W))
  val two = RegInit(8.U(64.W))
- val result = RegInit(9.U(64.W))
 
  val multState = Module(new MyMultState())
 
  val s_idle :: s_req_mult :: s_resp_mult :: s_wait :: s_resp :: Nil = Enum(5)
  val state = RegInit(s_idle)
- // datapath
 
  multState.io.req.valid := (state === s_req_mult)
  multState.io.resp.ready := (state === s_resp_mult)
@@ -257,22 +253,18 @@ class MyMultStateAcceleratorModule(outer: MyMultStateAccelerator, n: Int = 4)(im
  val req_rd = Reg(io.resp.bits.rd)
 
  when (io.cmd.fire()) {
-     //req_rd := io.cmd.bits.inst.rd
      state := s_req_mult
      one := io.cmd.bits.rs1
      two := io.cmd.bits.rs2
-     mult.io.req.bits.one := io.cmd.bits.rs1
+     multState.io.req.bits.one := io.cmd.bits.rs1
      multState.io.req.bits.two := io.cmd.bits.rs2
      req_rd := io.cmd.bits.inst.rd
  }
 
- printf("one: %d two: %d result: %d\n",one,two,result);
-
  when(multState.io.req.fire()) {
    state := s_resp_mult
-   mult.io.req.bits.one := one
+   multState.io.req.bits.one := one
    multState.io.req.bits.two := two
-   result := one * two
  }
 
  when(multState.io.resp.fire()) {
@@ -286,26 +278,20 @@ class MyMultStateAcceleratorModule(outer: MyMultStateAccelerator, n: Int = 4)(im
  when (io.resp.fire()) {
    state := s_idle
  }
- // control
 
  printf("cmd: ready %d   valid %d -- resp:  ready %d  valid %d -- %d * %d = %d\n",
      io.cmd.ready, io.cmd.valid, io.resp.ready, io.resp.valid, io.cmd.bits.rs1, io.cmd.bits.rs2, io.resp.bits.data)
 
  io.cmd.ready := (state === s_idle)
-   // command resolved if no stalls AND not issuing a load that will need a request
-
- // PROC RESPONSE INTERFACE
  io.resp.valid := (state === s_resp)
-   // valid response if valid command, need a response, and no stalls
+
  io.resp.bits.rd := req_rd
    // Must respond with the appropriate tag or undefined behavior
  io.resp.bits.data := multState.io.resp.bits.out
    // Semantics is to always send out prior accumulator register value
 
  io.busy := (state =/= s_idle)
-   // Be busy when have pending memory requests or committed possibility of pending requests
  io.interrupt := false.B
-   // Set this true to trigger an interrupt on the processor (please refer to supervisor documentation)
  io.mem.req.valid := false.B
 
 }
