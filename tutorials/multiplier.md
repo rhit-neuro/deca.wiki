@@ -230,10 +230,10 @@ import freechips.rocketchip.tile._
 import freechips.rocketchip.config._
 
 class  MyMultStateAccelerator(implicit p: Parameters) extends LazyRoCC {
- override lazy val module = new MultStateAcceleratorModule(this)
+ override lazy val module = new MyMultStateAcceleratorModule(this)
 }
 
-class MyMultStateAcceleratorModule(outer: MultStateAccelerator, n: Int = 4)(implicit p: Parameters) extends LazyRoCCModule(outer)
+class MyMultStateAcceleratorModule(outer: MyMultStateAccelerator, n: Int = 4)(implicit p: Parameters) extends LazyRoCCModule(outer)
  with HasCoreParameters {
 
  val funct = io.cmd.bits.inst.funct
