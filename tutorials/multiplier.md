@@ -7,7 +7,7 @@ This tutorial will walk you through the steps to create a simple RoCC accelerato
     - [Test accelerator](#test-accelerator)
     - [Integrate accelerator with rocket chip](#integrate-accelerator-with-rocket-chip)
     - [Verilator tests](#verilator-tests)
-    - [Build Rocket Chip](#build-rocket-chip)
+    - [Build Rocket Chip](#build-rocket-chip-for-the-zedboard)
   - [Software](#software)
     - [Development environment](#development-environment-1)
     - [RoCC macro](#rocc-macro)
@@ -211,7 +211,7 @@ Then, in the sbt command line, launch the test for `MyMultState.scala`.
 ```bash
 sbt:chisel-lut> test:runMain myMultState.Launcher MyMultState
 ```
-
+After your test completes, exit the `sbt` command line with `exit`.
 ### Integrate accelerator with rocket chip
 Now, we need to integrate the accelerator with the rocket chip. First, you need to go to the /project/rocc/accelerators/myMultState directory and create our interface scala file that helps connect our accelerator to the Rocket Chip.
 
@@ -358,7 +358,7 @@ touch myMultStateTest_0.S
 touch Makefrag
 ```
 
-Inside myMultStateTest_0.s, put the following assembly:
+Inside myMultStateTest_0.S, put the following assembly:
 
 ```assembly
 #include "riscv_test.h"
@@ -484,9 +484,15 @@ popd
 
 Inspect the `OUTPUT.txt` file inside the deca/fpga-zynq/rocket-chip/emulator file to see if your test passed or not. It should have passed.
 
-### Build Rocket Chip
+### Build Rocket Chip for the ZedBoard
 
-For a general explanation on how to build the rocket chip, go [here](https://github.com/rhit-neuro/deca#building-a-rocket-chip). For the specific example, enter the following 3 lines on the command line, making sure to be in the `fpga-zynq/zedboard` directory.
+First, you'll need to create a configuration for the Rocket Chip with your accelerator for the ZedBoard. Add the following line to the bottom of `rocc/zynq/ZynqConfigs.scala`:
+```scala
+// This config produces a rocket-chip for a Zynq FPGA using a custom accelerator whose config is MyMultStateAcceleratorConfig
+class ZynqFPGAMyMultStateConfig extends Config(new ZynqFPGAAcceleratorConfig ++ new freechips.rocketchip.system.MyMultStateAcceleratorConfig)
+```
+
+For a general explanation on how to build the rocket chip, go [here](https://github.com/rhit-neuro/deca#building-a-rocket-chip). For this tutorial, enter the following 3 lines on the command line, making sure to be in the `fpga-zynq/zedboard` directory.
 
 ```bash
 make rocket CONFIG=ZynqFPGAMyMultStateConfig ROCKETCHIP_ADDONS=accelerators
