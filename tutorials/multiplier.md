@@ -596,7 +596,7 @@ cd ..
 ### Build Linux
 Now you're ready to build RISC-V Linux. Make sure you're in the `fsenv` Docker container in the `/project/firesim-software` directory before running the following:
 ```bash
-./sw-manager -c br-disk.json build
+./sw-manager.py -c br-disk.json build
 ```
 This will compile Linux with your modified bootloader. This will create two files in the `images` directory.
 - `br-disk-bin` - This binary is the bootloader bundled with your RISC-V Linux kernel as its payload
