@@ -677,9 +677,9 @@ Now navigate to your `/mult` folder in RISC-V Linux. From here, try running your
 
 You can also collect some statistics while `multiplier` runs. Copy and paste the following 4 lines into your RISC-V terminal at the same time:
 ```bash
-./hpm_counters &;\
-./multiplier -3 7;\
-killall hpm_counters;\
+./hpm_counters &
+./multiplier -3 7
+killall hpm_counters
 while pgrep hpm_counters > /dev/null; do sleep 1; done
 ```
 You should now see a file named `statistics.csv` that contains processor statistics collected while running `multiplier -3 7`.
