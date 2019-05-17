@@ -501,7 +501,7 @@ make CONFIG=ZynqFPGAMyMultStateConfig ROCKETCHIP_ADDONS=accelerators
 ```
 ## Software
 ### Development environment
-At this point you should either exit the rcenv Docker container (using the `exit` command or the `ctrl`+`D` keyboard shortcut) or open a new terminal fof software development.
+At this point you should either exit the rcenv Docker container (using the `exit` command or the `ctrl`+`D` keyboard shortcut) or open a new terminal for software development.
 
 Create a directory somewhere for your code to go in. We recommend putting this directory outside of your `deca` directory to help prevent you from accidentally committing code that doesn't belong in `deca`. For this tutorial, we'll assume you named your code directory `mult-code`.
 
