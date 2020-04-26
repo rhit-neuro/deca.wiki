@@ -81,12 +81,12 @@ myaccelerator_sc_tests = \
 myaccelerator_p_tests = $(addprefix mult-p-, $(myaccelerator_sc_tests))
 myaccelerator_v_tests = $(addprefix mult-v-, $(myaccelerator_sc_tests))
 
-spike_tests += $(myaccelerator_p_tests) $(myaccelrator_v_tests)
+spike_tests += $(myaccelerator_p_tests) $(myaccelerator_v_tests)
 ```
 
 #### Things you need to change
 -   `myaccelerator` - change all instances of `myaccelerator` to the name of your accelerator, keeping the given suffix. You will use these later in the patch
--   `myAcceleratorTest_0.S` - this can be changed to any name your want it to be, keeping the suffix `.S`. Just make sure that it is the same as the other instance of `myAcceleratorTest_0`
+-   `myAcceleratorTest_0.S` - this can be changed to any name you want it to be, keeping the suffix `.S`. Just make sure that it is the same as the other instance of `myAcceleratorTest_0`
 -   `myAcceleratorTest_0` - change this to be the same as `myAcceratorTest_0.S` without the suffix `.S`
 -   `myaccelerator_sc_tests =` - you can add more tests than the one there
 
