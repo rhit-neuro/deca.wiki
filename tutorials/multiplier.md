@@ -14,13 +14,7 @@ This tutorial will walk you through the steps to create a simple RoCC accelerato
     - [C/C++ code](#cc-code)
     - [Compile](#compile)
   - [Linux](#linux)
-    - [Development environment](#development-environment-2)
-    - [Performance counters](#performance-counters)
-    - [Build Linux](#build-linux)
   - [Putting it all together](#putting-it-all-together)
-    - [Add files to Linux rootfs](#add-files-to-linux-rootfs)
-    - [Copy files to SD card](#copy-files-to-sd-card)
-    - [Run on ZedBoard](#run-on-zedboard)
 
 ## Hardware
 The only thing you'll want to do before starting the hardware section is clone the [`deca`](https://github.com/rhit-neuro/deca) repo:
