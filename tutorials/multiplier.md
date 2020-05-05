@@ -341,6 +341,8 @@ For an explanation of this section's process, see [deca/rocc/accelerators](https
 ### Verilator tests
 For detailed explanation on how to write general verilator tests and use the verilator, go [here](Verilator).
 
+Run `unset LD_LIBRARY_PATH`. Vivado complains whenever this not run, when compiling verilator tests.
+
 #### Write assembly tests
 First, we will go to the verilator-tests folder and create a folder, where we will create our assembly test.
 
