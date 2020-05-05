@@ -1,4 +1,4 @@
-# Building Rocket Chip with LUTROM Accelerator
+# Building Rocket Chip with your Accelerator
 
 Do all of these commands inside of the [rocket-chip-env](https://github.com/rhit-neuro/deca-docker/tree/master/rocket-chip-env) docker image.
 
