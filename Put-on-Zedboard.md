@@ -81,3 +81,6 @@ killall hpm_counters
 while pgrep hpm_counters > /dev/null; do sleep 1; done
 ```
 You should now see a file named `statistics.csv` that contains processor statistics collected while running `multiplier -3 7`.
+
+### Shutting down RISC-V Linux
+To shut down RISC-V Linux safely, you should use the `poweroff` command to make sure that all filesystem writes complete successfully, reducing the chances of filesystem corruption.
