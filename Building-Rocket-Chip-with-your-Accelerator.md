@@ -12,13 +12,14 @@ cd ..
 If you make changes to your accelerators, you'll need to "reinstall" your accelerators with:
 ```bash
 cd scripts
-./uininstall-symlinks.sh
+./uninstall-symlinks.sh
 ./install-symlinks.sh
 cd ..
 ```
 ## Building the Rocket Chip with LUTROM Accelerator
 When you're ready to build a new `rocket-chip` with the LUTROM accelerator, run the following commands:
 ```bash
+cd /project/fpga-zynq/zedboard/
 make rocket CONFIG=ZynqFPGALUTROMAcceleratorConfig ROCKETCHIP_ADDONS=accelerators
 make project CONFIG=ZynqFPGALUTROMAcceleratorConfig ROCKETCHIP_ADDONS=accelerators
 make CONFIG=ZynqFPGALUTROMAcceleratorConfig ROCKETCHIP_ADDONS=accelerators
@@ -33,6 +34,7 @@ If you want to build a custom accelerator rather than the LUTROM, run the follow
 # https://github.com/rhit-neuro/deca/blob/master/rocc/zynq/ZynqConfigs.scala
 # if you followed the style in the README's, you'll just replace
 # MyAccelerator with the name of your accelerator
+cd /project/fpga-zynq/zedboard/
 make rocket CONFIG=ZynqFPGAMyAcceleratorConfig ROCKETCHIP_ADDONS=accelerators
 make project CONFIG=ZynqFPGAMyAcceleratorConfig ROCKETCHIP_ADDONS=accelerators
 make CONFIG=ZynqFPGAMyAcceleratorConfig ROCKETCHIP_ADDONS=accelerators
