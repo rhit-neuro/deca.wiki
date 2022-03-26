@@ -54,6 +54,19 @@ ssh root@192.168.1.5
 ```
 The password at this stage is `root`. Now you're logged into Linux on the ZedBoard's ARM core. There are some default files in the home directory that we don't really use. The SD card is mounted at `/mnt/boot/`. If you go to this directory, you'll see all the files you copied over to the SD card.
 
+## Not Connected?
+Troubleshoot Ideas
+
+Idea #1: No matching cipher was found   
+Example: "Unable to negotiate with <IP Address> port <port #>: no matching cipher found. Their offer: \<Offer\>"  
+Fix: Use the following instead of "ssh root@192.168.1.5"   
+```bash 
+ssh -oKexAlgorithms=+Offer root@192.168.1.5 #replace “Offer” with one of the prompted offers 
+```
+Idea #2: Wifi is enabled  
+Fix: Disable Ubuntu Wifi
+
+## Starting RISC-V Linux
 To startup RISC-V Linux on your Rocket Chip on the ZedBoard's FPGA, run:
 ```bash
 cd /mnt/boot
