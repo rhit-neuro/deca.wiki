@@ -27,18 +27,25 @@ cd riscv-pk
 git apply ../../patches/riscv-pk/bbl-perf-counters.patch
 cd ..
 ```
-## Fix Dependencies
-In Ubuntu file explorer navigate to your local clone of rhit-neuro/deca. Locate the file "create_inode.c" likely located at deca/firesim-software/br/buildroot/output/build/host-e2fsprogs-1.43.4/misc/create_inode.c
 
-Open this file and change all function calls from "copy_file_range" to "copy_file_chunk". This step is crucial for the next to work properly. 
-
-
-## Build Linux
-Now you're ready to build RISC-V Linux. Make sure you're in the `fsenv` Docker container in the `/project/firesim-software` directory before running the following:
+## Attempt to Build Linux
+Now you're ready to perform the first attempt to build RISC-V Linux. Don't be scared when you get an error, this is expected. This will create a few files that we need to edit before we can successfully build Linux. Make sure you're in the `fsenv` Docker container in the `/project/firesim-software` directory before running the following:
 ```bash
 ./sw-manager.py -c br-disk.json build
 ```
+
+
+## Fix Dependencies
+In Ubuntu file explorer navigate to your local clone of rhit-neuro/deca. Locate the file "create_inode.c" likely located at deca/firesim-software/br/buildroot/output/build/host-e2fsprogs-1.43.4/misc/create_inode.c
+
+Open this file and change all function calls from "copy_file_range" to "copy_file_chunk". This will fix the error thrown in the last step. 
+
+## Build Linux
+Now you're ready to actually build RISC-V Linux. Again make sure you're in the `fsenv` Docker container in the `/project/firesim-software` directory before running the following:
+```bash
+./sw-manager.py -c br-disk.json build
+```
+
 This will compile Linux with your modified bootloader. This will create two files in the `images` directory.
 - `br-disk-bin` - This binary is the bootloader bundled with your RISC-V Linux kernel as its payload
 - `br-disk.img` - This is your ext2 root filesystem for Linux
-
