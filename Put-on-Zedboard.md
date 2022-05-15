@@ -48,6 +48,8 @@ Click on `Wired connection 1` and then click `Edit`. On the window that pops up 
 
 Click save, then disconnect and reconnect the Ethernet cable from your computer. Now you should be able to connect to the ZedBoard.
 
+If the blue "Done" LED on the ZedBoard is not on, press the PS-RST button and wait a few seconds. If the light still does not turn on, turn off the board and unplug the power cable. Wait 20 seconds and try again. It is unlikely the ZedBoard will accept an SSH if this blue LED is not on.
+
 Open a new terminal, and run the following to ssh into the ZedBoard's ARM core:
 ```bash
 ssh root@192.168.1.5
